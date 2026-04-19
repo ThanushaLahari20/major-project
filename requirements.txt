@@ -1,0 +1,12 @@
+fastapi>=0.103.1
+uvicorn>=0.23.2
+pydantic>=2.4.2
+google-search-results>=2.4.2
+crewai>=0.28.1
+python-dotenv>=1.0.0
+google-generativeai>=0.3.1 
+apify-client>=1.10.0
+pdfkit
+markdown
+pytest
+httpx

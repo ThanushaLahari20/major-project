@@ -1,0 +1,642 @@
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  /* background: #0e1117; */ /* Keep dark background */
+  background: #121212; /* Slightly lighter dark background */
+  color: #e0e0e0; /* Lighter text color */
+  font-family: 'Google Sans', Roboto, Arial, sans-serif; /* Use Google's preferred fonts */
+}
+
+.sidebar {
+  width: 280px;
+  background: #262730;
+  padding: 20px;
+  border-right: 1px solid #3a3b45;
+}
+
+.sidebar-title {
+  color: #fafafa;
+  font-size: 18px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.search-mode-section h3 {
+  color: #fafafa;
+  font-size: 14px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.radio-option input[type="radio"] {
+  accent-color: #ff4b4b;
+}
+
+.radio-option span {
+  font-size: 14px;
+  color: #fafafa;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #3a3b45;
+  font-size: 12px;
+  color: #8b8b8b;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px 40px;
+  overflow-y: auto;
+}
+
+.header h1 {
+  color: #ffffff;
+  font-size: 32px; /* Slightly smaller heading */
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.header p {
+  color: #bdc1cb;
+  font-size: 16px; /* Slightly smaller description */
+  margin-bottom: 30px;
+}
+
+.search-form {
+  background: #1f1f1f;
+  border-radius: 8px;
+  padding: 24px; /* Reduced padding */
+  margin-bottom: 30px;
+  border: none;
+  box-shadow: 0 1px 6px 0 rgba(0, 0, 0, 0.2);
+}
+
+.search-inputs {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping for responsiveness */
+  gap: 16px; /* Consistent gap */
+  margin-bottom: 20px;
+}
+
+.input-group {
+  flex: 1;
+  min-width: 200px; /* Minimum width for each input group */
+}
+
+.input-with-icon {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  filter: invert(70%); /* Adjust icon color for dark mode */
+}
+
+.input-group input.form-control {
+  padding-left: 40px; /* Make space for the icon */
+}
+
+.date-input input.form-control {
+  padding-left: 16px; /* No icon for date inputs */
+}
+
+.instructions-group {
+  margin-bottom: 20px;
+}
+
+
+
+.input-group label,
+.instructions-group label {
+  display: block;
+  color: #bdc1cb;
+  font-size: 14px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  background: #333333;
+  border: 1px solid #555555;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.form-control:focus {
+  outline: none;
+  /* border-color: #ff4b4b; */
+  border-color: #4285f4; /* Google Blue */
+  /* box-shadow: 0 0 0 2px rgba(255, 75, 75, 0.2); */
+  box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.3); /* Google Blue shadow */
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: #ff4b4b;
+}
+
+.info-message {
+  background: #1a4d4d;
+  color: #4dd0e1;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.submit-section {
+  display: flex;
+  justify-content: center; /* Center the button */
+  margin-top: 20px;
+}
+
+.search-btn {
+  background: #4285f4;
+  color: white;
+  border: none;
+  padding: 12px 32px; /* Increased horizontal padding */
+  border-radius: 24px; /* Pill shape */
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s; /* Add box-shadow transition */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+}
+
+.search-btn:hover:not(:disabled) {
+  background: #357ae8;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Larger shadow on hover */
+}
+
+.search-btn:hover:not(:disabled) {
+  /* background: #1565c0; */
+  background: #357ae8; /* Darker Google Blue on hover */
+}
+
+.search-btn:disabled {
+  opacity: 0.5; /* Slightly more opaque when disabled */
+  cursor: not-allowed;
+}
+
+.loading-spinner {
+  text-align: center;
+  padding: 40px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #3a3b45;
+  border-top: 4px solid #1f77b4;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-message {
+  background: #d32f2f;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.results-container {
+  /* background: #1e1e1e; */
+  background: #1f1f1f; /* Match form background */
+  border-radius: 8px;
+  /* border: 1px solid #3a3b45; */
+  border: none; /* Remove border */
+  box-shadow: 0 1px 6px 0 rgba(0, 0, 0, 0.2); /* Add subtle shadow */
+  overflow: hidden; /* Ensure rounded corners apply */
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #333333;
+  background: #282828;
+  border-top-left-radius: 8px; /* Apply border-radius to top-left */
+  border-top-right-radius: 8px; /* Apply border-radius to top-right */
+  overflow: hidden; /* Ensure content respects border-radius */
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  padding: 14px 20px; /* Adjusted padding */
+  color: #bdc1cb;
+  font-size: 14px; /* Slightly smaller font */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 2px solid transparent;
+  flex-grow: 1; /* Distribute space evenly */
+  text-align: center;
+}
+
+.tab-button:hover {
+  /* color: #fafafa; */
+  color: #ffffff; /* White on hover */
+  background: #333333; /* Darker background on hover */
+}
+
+.tab-button.active {
+  /* color: #1f77b4; */
+  color: #4285f4; /* Google Blue */
+  border-bottom-color: #4285f4; /* Google Blue underline */
+  background: #333333; /* Darker background */
+}
+
+.tab-content {
+  padding: 30px;
+}
+
+.tab-content h3 {
+  color: #ffffff;
+  font-size: 18px; /* Slightly smaller heading */
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+/* Flight and Hotel Card Styling */
+.flights-list {
+  display: grid;
+  gap: 18px; /* Consistent gap */
+}
+
+.hotels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.flight-row, .hotel-card {
+  background: #282828;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  transition: box-shadow 0.2s, transform 0.2s; /* Add transform transition */
+}
+
+.flight-row:hover, .hotel-card:hover {
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.3); /* More pronounced shadow on hover */
+  transform: translateY(-2px); /* Slight lift effect */
+}
+
+.flight-row:hover, .hotel-card:hover {
+  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.25); /* Increased shadow on hover */
+}
+
+.hotel-card h4 {
+  color: #ffffff;
+  font-size: 16px; /* Slightly smaller title */
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.hotel-details p {
+  margin: 6px 0; /* Reduced margin */
+  font-size: 15px; /* Slightly larger font */
+  /* color: #d0d0d0; */
+  color: #bdc1cb; /* Lighter grey */
+}
+
+.hotel-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.select-btn {
+  background: #4285f4;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px; /* Pill shape */
+  font-size: 13px; /* Slightly smaller font */
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+}
+
+.select-btn:hover {
+  background: #357ae8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); /* Larger shadow on hover */
+}
+
+.select-btn:hover {
+  /* background: #e53935; */
+  background: #357ae8; /* Darker Google Blue */
+}
+
+.details-btn {
+  background: #555555;
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 20px; /* Pill shape */
+  font-size: 13px; /* Slightly smaller font */
+  font-weight: 500;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+}
+
+.details-btn:hover {
+  background: #666666;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); /* Larger shadow on hover */
+}
+
+.details-btn:hover {
+  /* background: #1565c0; */
+  background: #666666; /* Lighter grey */
+}
+
+
+/* Flight Specific Styles (adjusting existing ones) */
+.flight-row-main {
+  display: flex;
+  align-items: center;
+  padding-bottom: 16px; /* Adjusted padding */
+  gap: 20px; /* Further reduced gap */
+  border-bottom: 1px solid #333333;
+}
+
+.flight-airline-col {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Further reduced gap */
+  min-width: 100px; /* Further adjusted min-width */
+}
+
+.flight-airline-name {
+  font-size: 0.95rem; /* Further smaller */
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.flight-class {
+  color: #bdc1cb;
+  font-size: 0.85rem; /* Further smaller */
+}
+
+.airline-logo {
+  width: 28px; /* Further smaller */
+  height: 28px; /* Further smaller */
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.flight-time-col {
+  min-width: 90px; /* Further adjusted min-width */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.flight-time-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.flight-time {
+  font-size: 1.1rem; /* Further smaller */
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0;
+}
+
+.flight-airport {
+  font-size: 0.8rem; /* Further smaller */
+  color: #bdc1cb;
+}
+
+.flight-middle-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px; /* Further adjusted min-width */
+  gap: 2px; /* Reduced gap */
+}
+
+.flight-arrow {
+  font-size: 1.1rem; /* Further smaller */
+  color: #4285f4;
+  margin-bottom: 0;
+}
+
+.flight-duration {
+  font-size: 0.9rem; /* Further smaller */
+  color: #bdc1cb;
+  font-weight: 500;
+}
+
+.flight-stops {
+  font-size: 0.8rem; /* Further smaller */
+  color: #bdc1cb;
+}
+
+.flight-layover-dot {
+  color: #bdc1cb;
+  margin: 0 2px;
+}
+
+.flight-price-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 90px; /* Further adjusted min-width */
+  gap: 6px; /* Reduced gap */
+  margin-left: auto;
+}
+
+.flight-price {
+  font-size: 1.3rem; /* Slightly smaller */
+  font-weight: 700;
+  color: #4dd0e1; /* Keep existing price color or change to Google Green #34a853 */
+  color: #34a853; /* Google Green */
+  margin-bottom: 2px;
+}
+
+.modern-select-btn {
+  background: #4285f4;
+  color: #fff;
+  border-radius: 20px; /* Pill shape */
+  padding: 6px 16px;
+  font-size: 0.85rem; /* Further smaller */
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.modern-select-btn:hover {
+  background: #357ae8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.modern-select-btn:hover {
+  /* background: #1565c0; */
+  background: #357ae8; /* Darker Google Blue */
+}
+
+.flight-row-details {
+  background: #20222a;
+  padding: 12px 20px; /* Adjusted padding */
+  border-top: 1px solid #333333;
+  font-size: 0.85rem; /* Further smaller */
+  color: #bdc1cb;
+}
+
+.flight-layovers-summary {
+  margin-bottom: 6px; /* Reduced margin */
+}
+
+.flight-legs-summary ul {
+  padding-left: 16px; /* Further adjusted padding */
+  margin: 0;
+}
+
+.flight-legs-summary li {
+  margin-bottom: 4px; /* Reduced margin */
+}
+
+.return-flights {
+  margin-top: 16px;
+  background: #202020;
+  border-radius: 8px; /* Match parent border-radius */
+  padding: 15px; /* Increased padding */
+}
+
+.return-flight-card {
+  margin-bottom: 12px;
+  background: #282828;
+  border-radius: 8px; /* Match parent border-radius */
+  padding: 15px; /* Increased padding */
+}
+
+.return-flight-card .flight-row-main {
+    border-bottom: none; /* Remove border in return flight card main row */
+    padding-bottom: 10px; /* Adjust padding */
+}
+
+.return-flight-card .flight-layovers-summary,
+.return-flight-card .flight-legs-summary {
+    padding: 0 10px; /* Adjust padding */
+    border-top: none; /* Remove border */
+}
+
+
+/* Recommendations and Itinerary */
+.recommendation-card, .itinerary-content {
+  background: #282828;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.15);
+  padding: 24px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+.recommendation-card h3 {
+  color: #ffffff;
+  font-size: 16px; /* Slightly smaller heading */
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.itinerary-content .markdown-body {
+    color: #e0e0e0; /* Ensure markdown content has lighter text */
+}
+
+.download-btn {
+  background: #34a853;
+  color: white;
+  border: none;
+  padding: 10px 20px; /* Adjusted padding */
+  border-radius: 20px; /* Pill shape */
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.download-btn:hover {
+  background: #2e8b46;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.download-btn:hover {
+  /* background: #218838; */
+  background: #2e8b46; /* Darker Google Green */
+}
+
+.no-results {
+  text-align: center;
+  /* color: #a6a6a6; */
+  color: #bdc1cb; /* Lighter grey */
+  padding: 40px;
+  font-size: 16px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .search-inputs {
+    flex-direction: column;
+  }
+
+  .input-group {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .flight-row-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px 12px 10px 12px;
+  }
+  .flight-row-details {
+    padding: 10px 12px 14px 12px;
+  }
+  .flight-price-col {
+    align-items: flex-start;
+    margin-top: 8px;
+    margin-left: 0;
+  }
+}
